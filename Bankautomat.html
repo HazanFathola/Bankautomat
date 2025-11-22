@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .minus {
+        color: red;
+      }
+      .plus {
+        color: green;
+      }
+    </style>
+    <script>
+      let counter = 0;
+      const minBalance = -100;
+      const maxBalance = 1000;
+      const neutral = 0;
+      function showBalance() {
+        let kontoStand = document.getElementById("accountBalance");
+        kontoStand.innerHTML = counter;
+        if (counter < neutral) {
+          kontoStand.classList.add("minus");
+        } else if (counter == neutral) {
+          kontoStand.classList.remove("minus");
+          kontoStand.classList.remove("plus");
+        } else if (counter > neutral) {
+          kontoStand.classList.add("plus");
+        }
+      }
+      function decrease() {
+        if (counter > minBalance) {
+          counter = counter - 100;
+          showBalance();
+        } else {
+          alert("Ihr Dispolimit ist erreicht.");
+        }
+      }
+      function increase() {
+        if (counter >= minBalance && counter < maxBalance) {
+          counter = counter + 100;
+          console.log(counter);
+          showBalance();
+        } else {
+          alert(
+            "Sie können kein Geld mehr einzahlen. Das Maximum ist erreicht."
+          );
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <button onclick="decrease()">100€ Auszahlen</button>
+    <p id="balancedisplay">Kontostand: <span id="accountBalance">0</span>€</p>
+    <button onclick="increase()">100€ Einzahlen</button>
+  </body>
+</html>
+
+<!-- 1.Erstelle Ein Button für Auszahlungen ein Span für den aktuellen
+ Kontostand und noch einen Button für die Einzahlungen  -->
+<!-- 2. Erstelle ein len mit accountBalance für den Limit jeweils maxBalance und
+  minBalance -->
+<!-- 3. Ein Alert erstellen falls der Kontostand unter 0 fällt -->
+<!-- 4. über Css die color red geben.  -->
+<!-- 5. Variablen für ober und untergrenze und für das Styling eine Variable für 0 -->
+<!-- 6. ich benötige Funktionen für das Einzahlen und für das Auszahlen und eine 
+  Funktion zb.: showBalance() um das Ergebnis ins Html zu packen -->
+<!-- 7. -->
